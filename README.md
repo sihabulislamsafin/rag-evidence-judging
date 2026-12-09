@@ -23,7 +23,7 @@ Department of Computer Science & Engineering, BGC Trust University Bangladesh, C
 | | |
 |---|---|
 | **Repository** | `rag-evidence-judging` |
-| **Status** | Research archive preparation package for an exploratory pilot study. A DOI has not yet been assigned. |
+| **Status** | GitHub repository is currently private. Release `v1.0.1` is being prepared; public release and Zenodo deposit are pending rights verification. A DOI has not yet been assigned. |
 
 ## Contents
 
@@ -130,14 +130,14 @@ Open the notebooks in numerical order:
 
 | # | Notebook | Purpose | Needs author-supplied inputs |
 |:-:|---|---|:-:|
-| 1 | `01_data_audit.ipynb` | Audits the supplied and case-level data | Yes |
-| 2 | `02_inference_prerequisites.ipynb` | Reproduction scaffold; refuses to run inference without the approved prompt template and authorized 195-row input | Yes |
-| 3 | `03_structured_output_checks.ipynb` | JSON parseability and technical-check audit | Yes |
+| 1 | `01_dataset_and_context_audit.ipynb` | Audits the context-variant dataset and its structure | Yes |
+| 2 | `02_qwen3_model_inference.ipynb` | Reproduction scaffold; requires the original prompt template and authorized 195-row input before inference | Yes |
+| 3 | `03_structured_output_validation.ipynb` | Validates canonicalized component-level outputs and aggregation consistency | Yes |
 | 4 | `04_statistical_analysis.ipynb` | Statistical analysis of condition-level judgments | — |
 | 5 | `05_seed_repeatability.ipynb` | Repeatability across seeds 11, 29 and 47 | Yes |
-| 6 | `06_visualizations.ipynb` | Figures and summary plots | Yes |
+| 6 | `06_visualization_and_tables.ipynb` | Visualization and table-generation scaffold | Yes |
 
-Place authorized, shareable files under `data/private_or_author_supplied/` (git-ignored by default). Do not add RAGTruth source passages or other third-party text unless redistribution is permitted.
+Place authorized, shareable case-level files under `data/private_or_author_supplied/` (git-ignored by default; create the directory when needed). Do not add RAGTruth source passages or other third-party text unless redistribution is permitted.
 
 Detailed notes are in [`docs/REPRODUCTION_NOTES.md`](docs/REPRODUCTION_NOTES.md).
 
@@ -146,28 +146,26 @@ Detailed notes are in [`docs/REPRODUCTION_NOTES.md`](docs/REPRODUCTION_NOTES.md)
 ## Repository layout
 
 ```text
-small-model-rag-evidence-judging/
+rag-evidence-judging/
 ├── README.md
 ├── CITATION.cff
-├── LICENSE                          # MIT: original code
+├── LICENSE                          # Mixed-license notice; see LICENSES/
 ├── LICENSES/
-│   ├── MIT.txt
-│   └── CC-BY-4.0.md                 # CC BY 4.0: documentation
+│   ├── MIT.txt                      # Python source and executable notebook code
+│   └── CC-BY-4.0.md                 # Repository-authored documentation
 ├── requirements.txt
-├── manuscript/                      # manuscript, cover letter, review copies
-├── figures/                         # three 300-dpi manuscript figures
+├── pyproject.toml
+├── manuscript/                      # Manuscript, cover letter, review and audit copies
+├── figures/                         # Three 300-dpi manuscript figures
 ├── data/
-│   ├── derived/                     # supplied aggregate CSV summaries
-│   └── private_or_author_supplied/  # git-ignored; case-level inputs go here
-├── notebooks/                       # six notebooks, run in numerical order
-├── src/                             # reusable Python utilities
-├── docs/
-│   ├── DATA_DICTIONARY.md
-│   ├── REPRODUCTION_NOTES.md
-│   ├── PHASE_3_20_APPROVAL_NOTE.md
-│   ├── AUTHOR_SUBMISSION_CHECKLIST.md
-│   └── LICENSING_AND_RELEASE_CHECKLIST.md
-└── outputs/                         # generated outputs (initially empty)
+│   └── derived/                     # Supplied aggregate CSV summaries
+├── notebooks/                       # Six notebooks, run in numerical order
+├── src/                             # Reusable Python utilities
+├── tests/                            # Basic aggregation tests
+├── docs/                             # Data, reproduction, provenance and release notes
+├── source_archive/                  # Supplied original submission ZIP
+├── outputs/                          # Generated outputs (initially empty)
+└── SHA256SUMS.txt                   # File-integrity checksums
 ```
 
 ---
