@@ -1,0 +1,30 @@
+{
+  "title": "Small-Model RAG Evidence Judging under AI-Constructed Contexts: An Exploratory Pilot \u2014 Research Code and Materials",
+  "creators": [
+    {
+      "name": "Safin, Sihabul Islam",
+      "affiliation": "Department of Computer Science & Engineering, BGC Trust University Bangladesh",
+      "orcid": ""
+    },
+    {
+      "name": "Ara, Ferdous",
+      "affiliation": "Department of Computer Science & Engineering, BGC Trust University Bangladesh",
+      "orcid": ""
+    }
+  ],
+  "description": "Research code scaffold, manuscript, figures, and derived aggregate tables accompanying an exploratory pilot of Qwen3-4B evidence judging under AI-constructed RAG contexts. Exact computational reproduction requires additional original inputs and raw outputs described in the archive documentation. Mixed licensing: source code under MIT; repository-authored documentation under CC BY 4.0; third-party material remains under original terms. Manuscript/figure redistribution rights require separate verification.",
+  "upload_type": "software",
+  "version": "1.0.1",
+  "keywords": [
+    "retrieval-augmented generation",
+    "RAG",
+    "LLM-as-a-judge",
+    "evidence grounding",
+    "Qwen3-4B",
+    "reproducibility"
+  ],
+  "language": "eng",
+  "license": "custom-mixed-license \u2014 describe in deposited LICENSE file; verify Zenodo interface support before upload",
+  "related_identifiers": [],
+  "doi": ""
+}

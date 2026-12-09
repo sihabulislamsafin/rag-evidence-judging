@@ -1,0 +1,18 @@
+# Licensing Notice
+
+This repository uses a component-level, mixed-license arrangement.
+
+1. **Software code:** Python source modules and executable code in notebooks are
+   licensed under the MIT License. See `LICENSES/MIT.txt`.
+2. **Repository-authored documentation:** README and eligible documentation
+   are licensed under CC BY 4.0. See `LICENSES/CC-BY-4.0.md`.
+3. **Third-party materials:** excluded from the above grants and remain under
+   their respective original licenses/permissions.
+4. **Manuscript and figures:** not automatically relicensed by this notice.
+   Confirm publisher and author redistribution rights before public release.
+
+The Zenodo record must accurately describe this mixed-license arrangement.
+Do not select a single license for the entire archive that falsely implies
+all included content shares that license. If Zenodo's metadata interface
+requires one license identifier, use an appropriate custom/other option if
+available and include this component-level notice in the deposited files.

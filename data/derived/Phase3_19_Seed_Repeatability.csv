@@ -1,0 +1,4 @@
+seed_pair,n_variants,exact_agreement,cohen_kappa
+11 vs 29,185,99.5%,0.992
+11 vs 47,185,97.3%,0.959
+29 vs 47,185,96.8%,0.951

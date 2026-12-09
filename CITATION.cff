@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this research archive, please cite the published Zenodo record once its DOI has been assigned."
+title: "Small-Model RAG Evidence Judging under AI-Constructed Contexts"
+type: software
+authors:
+  - family-names: Safin
+    given-names: "Sihabul Islam"
+    affiliation: "Department of Computer Science & Engineering, BGC Trust University Bangladesh"
+    email: "sihabulislamsafin@bgctub.ac.bd"
+  - family-names: Ara
+    given-names: Ferdous
+    affiliation: "Department of Computer Science & Engineering, BGC Trust University Bangladesh"
+    email: "ferdousara@bgctub.ac.bd"
+repository-code: "https://github.com/sihabulislamsafin/RAG-Evidence-Judging"

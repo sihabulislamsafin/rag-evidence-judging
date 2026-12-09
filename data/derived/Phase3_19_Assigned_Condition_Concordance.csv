@@ -1,0 +1,6 @@
+condition,n_variants,concordant,concordance,wilson_95ci
+Complete,36,33/36,91.7%,78.2–97.1%
+Partial,38,23/38,60.5%,44.7–74.4%
+Irrelevant,37,37/37,100.0%,90.6–100.0%
+Absent,38,37/38,97.4%,86.5–99.5%
+Contradictory,38,22/38,57.9%,42.2–72.1%
