@@ -22,7 +22,7 @@ Department of Computer Science & Engineering, BGC Trust University Bangladesh, C
 
 | | |
 |---|---|
-| **Repository** | `small-model-rag-evidence-judging` |
+| **Repository** | `rag-evidence-judging` |
 | **Status** | Research archive preparation package for an exploratory pilot study. A DOI has not yet been assigned. |
 
 ## Contents
