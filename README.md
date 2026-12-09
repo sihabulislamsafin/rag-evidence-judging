@@ -23,7 +23,7 @@ Department of Computer Science & Engineering, BGC Trust University Bangladesh, C
 | | |
 |---|---|
 | **Repository** | `rag-evidence-judging` |
-| **Status** | GitHub repository is currently private. Release `v1.0.1` is being prepared; public release and Zenodo deposit are pending rights verification. A DOI has not yet been assigned. |
+| **Status** |	Research archive preparation package for an exploratory pilot study |
 
 ## Contents
 
