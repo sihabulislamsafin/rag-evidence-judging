@@ -1,83 +1,231 @@
+<div align="center">
+
 # Small-Model RAG Evidence Judging under AI-Constructed Contexts
 
-**Authors:** Sihabul Islam Safin; Ferdous Ara  
-**Affiliation:** Department of Computer Science & Engineering, BGC Trust University Bangladesh, Bangladesh  
-**Status:** Research archive preparation package — DOI not yet assigned.
+**An Exploratory Pilot of Component-Level Evidence Judgments and Seed Repeatability in Qwen3-4B**
 
-## Overview
+Sihabul Islam Safin · Ferdous Ara
 
-This repository accompanies the exploratory pilot study *Small-Model RAG Evidence Judging under AI-Constructed Contexts*. The study examines how Qwen3-4B's component-level evidence judgments vary across five designed context conditions (complete, partial, irrelevant, absent, and contradictory), and how repeatable judgments are across three sampling seeds (11, 29, 47).
+Department of Computer Science & Engineering, BGC Trust University Bangladesh, Chattogram, Bangladesh
 
-The manuscript reports 39 focal claims, 195 planned context variants, 585 planned generations, and 560 recovered unique case-seed outputs. It reports 559 parseable JSON outputs and 551 outputs passing all recorded technical checks. These are manuscript-reported results; the raw case-level model outputs and original input tables were not included in the supplied Phase 3.19 ZIP archive used to assemble this repository.
+![DOI](https://img.shields.io/badge/DOI-pending-lightgrey?logo=zenodo&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Model](https://img.shields.io/badge/model-Qwen3--4B-6B4FBB)
+![Code license](https://img.shields.io/badge/code-MIT-green)
+![Docs license](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)
 
-## Repository contents
+[Summary](#summary) · [Data](#data) · [Design](#study-design) · [Results](#principal-results-as-reported-in-the-manuscript) · [Reproduce](#reproducing-the-analysis) · [Limitations](#scope-and-limitations) · [Cite](#citation)
 
-- `manuscript/` — supplied manuscript, cover letter, and review copies.
-- `figures/` — three supplied 300-dpi manuscript figures.
-- `data/derived/` — supplied aggregate CSV summaries.
-- `notebooks/` — six notebooks for data audit, inference prerequisites, structured-output checks, statistical analysis, seed repeatability, and visualizations.
-- `src/` — reusable Python utilities supporting the notebooks.
-- `docs/` — data dictionary, reproduction notes, Phase 3.20 approval/provenance note, and author submission checklist.
-- `outputs/` — generated outputs directory (initially empty).
+</div>
 
-## Research design reported in the manuscript
+---
 
-- Model: `Qwen/Qwen3-4B`
-- Resolved model revision: `1cfa9a7208912126459214e8b04321603b3df60a`
-- Quantization: 4-bit NF4 double quantization; FP16 computation
-- Hardware reported: NVIDIA Tesla T4
-- Sampling: temperature 0.7, top-p 0.8, top-k 20, max_new_tokens 768
-- Seeds: 11, 29, 47
-- Planned: 195 variants × 3 seeds = 585 generations
-- Recovered: 560 unique case-seed outputs; 559 parseable JSON outputs
+| | |
+|---|---|
+| **Repository** | `small-model-rag-evidence-judging` |
+| **Status** | Research archive preparation package for an exploratory pilot study. A DOI has not yet been assigned. |
 
-## Quick start
+## Contents
+
+1. [Summary](#summary)
+2. [Data](#data)
+3. [Study design](#study-design)
+4. [Principal results](#principal-results-as-reported-in-the-manuscript)
+5. [Reproducing the analysis](#reproducing-the-analysis)
+6. [Repository layout](#repository-layout)
+7. [Outputs](#outputs)
+8. [Reproducibility verification](#reproducibility-verification)
+9. [Scope and limitations](#scope-and-limitations)
+10. [Citation](#citation)
+11. [Licensing](#licensing)
+
+---
+
+## Summary
+
+This repository accompanies the manuscript:
+
+> **Small-Model RAG Evidence Judging under AI-Constructed Contexts**
+
+Retrieval-augmented generation depends on a model deciding whether the supplied context actually supports a claim. This pilot asks how a small open model, Qwen3-4B, makes component-level evidence judgments when the context around a focal claim is deliberately constructed in five different ways, and how repeatable those judgments are across three sampling seeds.
+
+| Context condition | Description |
+|---|---|
+| **Complete** | Context designed to carry all the evidence for the focal claim. |
+| **Partial** | Context designed to carry only part of the evidence. |
+| **Irrelevant** | Context designed to be unrelated to the focal claim. |
+| **Absent** | No supporting context supplied. |
+| **Contradictory** | Context designed to conflict with the focal claim. |
+
+Each focal claim is judged under all five conditions and three seeds (11, 29, 47). Judgments are returned as structured JSON and checked for parseability and technical validity.
+
+---
+
+## Data
+
+The study uses **39 focal claims**, each expanded into five designed context variants, giving **195 planned variants**. Source passages are derived from RAGTruth.
+
+The original 195-row variant table, the raw case-level outputs and the original prompt template were **not** part of the supplied Phase 3.19 ZIP archive. This repository therefore contains only the supplied manuscript materials, three figures and aggregate CSV summaries.
+
+| | |
+|---|---|
+| **Included** | Manuscript, cover letter and review copies; three 300-dpi figures; aggregate CSV summaries in `data/derived/` |
+| **Not included** | 195-row variant table; exact prompt template; raw 560-row output archive; original inference and analysis scripts; Phase 3.20 raw annotator workbooks |
+| **Third-party text** | RAGTruth-derived passages are not redistributed unless permitted |
+
+Field-level documentation is in [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md).
+
+---
+
+## Study design
+
+| Element | Specification |
+|---|---|
+| Model | `Qwen/Qwen3-4B` |
+| Resolved revision | `1cfa9a7208912126459214e8b04321603b3df60a` |
+| Quantization | 4-bit NF4 with double quantization; FP16 computation |
+| Hardware reported | NVIDIA Tesla T4 |
+| Sampling | Temperature `0.7`, top-p `0.8`, top-k `20`, `max_new_tokens` 768 |
+| Seeds | `11`, `29`, `47` |
+| Design | 39 claims × 5 context conditions = 195 variants; 195 × 3 seeds = 585 planned generations |
+| Output format | Structured JSON, checked for parseability and recorded technical conditions |
+
+---
+
+## Principal results (as reported in the manuscript)
+
+| Stage | Count |
+|---|---:|
+| Focal claims | 39 |
+| Planned context variants | 195 |
+| Planned generations (variants × 3 seeds) | 585 |
+| Recovered unique case-seed outputs | 560 |
+| Parseable JSON outputs | 559 |
+| Outputs passing all recorded technical checks | 551 |
+
+These are manuscript-reported figures. The raw case-level outputs behind them are not in this repository, so the counts cannot be recomputed here. No missing generations are imputed or regenerated.
+
+Assigned-condition concordance is an exploratory manipulation check, not human-ground-truth accuracy. Independent human reference labels were not collected for the 195 designed variants.
+
+---
+
+## Reproducing the analysis
 
 Python 3.10 or later is recommended.
 
 ```bash
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux:
+
+# macOS / Linux
 source .venv/bin/activate
-pip install -r requirements.txt
+# Windows PowerShell
+# .venv\Scripts\Activate.ps1
+
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 jupyter lab
 ```
 
-Open notebooks in numerical order. Notebooks 01, 03, 05, and 06 require author-supplied case-level inputs to execute the corresponding full analyses. Notebook 02 is a reproduction scaffold and intentionally refuses to run inference without the original approved prompt template and authorized 195-row input.
+Open the notebooks in numerical order:
 
-## Required private/author-supplied inputs
+| # | Notebook | Purpose | Needs author-supplied inputs |
+|:-:|---|---|:-:|
+| 1 | `01_data_audit.ipynb` | Audits the supplied and case-level data | Yes |
+| 2 | `02_inference_prerequisites.ipynb` | Reproduction scaffold; refuses to run inference without the approved prompt template and authorized 195-row input | Yes |
+| 3 | `03_structured_output_checks.ipynb` | JSON parseability and technical-check audit | Yes |
+| 4 | `04_statistical_analysis.ipynb` | Statistical analysis of condition-level judgments | — |
+| 5 | `05_seed_repeatability.ipynb` | Repeatability across seeds 11, 29 and 47 | Yes |
+| 6 | `06_visualizations.ipynb` | Figures and summary plots | Yes |
 
-The provided ZIP did **not** contain:
-1. the original 195-row context-variant table;
-2. the exact original prompt template;
-3. the raw 560-row checkpoint/output archive (JSONL/CSV);
-4. the complete original inference and analysis source scripts;
-5. the Phase 3.20 raw Annotator A/B workbooks and final merged record.
+Place authorized, shareable files under `data/private_or_author_supplied/` (git-ignored by default). Do not add RAGTruth source passages or other third-party text unless redistribution is permitted.
 
-Place authorized, shareable files under `data/private_or_author_supplied/` (this directory is git-ignored by default) and consult `docs/DATA_DICTIONARY.md`. Do not add RAGTruth source passages or other third-party text unless redistribution is permitted.
+Detailed notes are in [`docs/REPRODUCTION_NOTES.md`](docs/REPRODUCTION_NOTES.md).
 
-## Reproduction and interpretation
+---
 
-The notebooks and source files are a reproducibility-oriented implementation scaffold based on the method and settings described in the supplied manuscript. They do not claim exact computational reproduction of the original run because the original prompts, raw inputs, raw outputs, and source scripts were not in the supplied archive. No missing generations are imputed or regenerated. New inference runs must be stored separately and must not be mixed with the historical 560 outputs.
+## Repository layout
 
-The manuscript's assigned-condition concordance is an exploratory manipulation check, not human-ground-truth accuracy. The manuscript states that independent human reference labels were not collected for the 195 designed variants.
+```text
+small-model-rag-evidence-judging/
+├── README.md
+├── CITATION.cff
+├── LICENSE                          # MIT: original code
+├── LICENSES/
+│   ├── MIT.txt
+│   └── CC-BY-4.0.md                 # CC BY 4.0: documentation
+├── requirements.txt
+├── manuscript/                      # manuscript, cover letter, review copies
+├── figures/                         # three 300-dpi manuscript figures
+├── data/
+│   ├── derived/                     # supplied aggregate CSV summaries
+│   └── private_or_author_supplied/  # git-ignored; case-level inputs go here
+├── notebooks/                       # six notebooks, run in numerical order
+├── src/                             # reusable Python utilities
+├── docs/
+│   ├── DATA_DICTIONARY.md
+│   ├── REPRODUCTION_NOTES.md
+│   ├── PHASE_3_20_APPROVAL_NOTE.md
+│   ├── AUTHOR_SUBMISSION_CHECKLIST.md
+│   └── LICENSING_AND_RELEASE_CHECKLIST.md
+└── outputs/                         # generated outputs (initially empty)
+```
 
-A Phase 3.20 approval note records the authors' reported approval of a 50-variant sampled validation. Annotator A had prior exposure to AI-assisted proposed labels; consequently, the two annotation passes must not be described as fully independent or fully blinded. This validation does not establish human validation of all 195 variants.
+---
 
-## Data and licensing
+## Outputs
 
-This repository uses a mixed-license arrangement:
-- Python source code and executable notebook code: MIT (`LICENSES/MIT.txt`).
-- Repository-authored documentation: CC BY 4.0 (`LICENSES/CC-BY-4.0.md`).
-- Third-party datasets and passages: their original licenses/permissions.
-- Manuscript and figures: not automatically relicensed; verify publisher and author redistribution rights.
+The `outputs/` directory is empty on a fresh clone. Notebooks write generated tables and figures there.
 
-RAGTruth-derived source passages and third-party material may be subject to redistribution restrictions. This archive includes only the files supplied in the Phase 3.19 ZIP and derived aggregate summaries. Confirm rights before adding raw source passages or outputs that reproduce protected text. See `LICENSE` and `docs/LICENSING_AND_RELEASE_CHECKLIST.md`.
+New inference runs must be stored separately and must never be mixed with the historical 560 outputs. Repeated seed evaluations of the same variant must not be treated as independent records.
+
+---
+
+## Reproducibility verification
+
+The notebooks and source files are a reproducibility-oriented implementation scaffold built from the method and settings described in the manuscript. They **do not** claim exact computational reproduction of the original run, because the original prompts, raw inputs, raw outputs and source scripts were not in the supplied archive.
+
+A Phase 3.20 approval note records the authors' reported approval of a **50-variant sampled validation**. Annotator A had prior exposure to AI-assisted proposed labels, so the two annotation passes must not be described as fully independent or fully blinded. This validation does not establish human validation of all 195 variants.
+
+---
+
+## Scope and limitations
+
+This is an exploratory pilot of a single 4B-parameter model on a small, purpose-built set of claims.
+
+- Context conditions are AI-constructed, so they are designed manipulations, not naturally occurring retrieval failures.
+- Concordance with the assigned condition is a manipulation check, not accuracy against human ground truth.
+- Human validation covers a 50-variant sample only, and the annotation passes were not fully independent or blinded.
+- 560 of 585 planned generations were recovered, and 551 passed all recorded technical checks.
+- Results are for one model, one quantization setting and one prompt template. They do not generalize to other models or retrieval setups.
+- Findings are not evidence of deployment readiness.
+
+---
 
 ## Citation
 
-A DOI has not yet been assigned. Do not cite a placeholder DOI. After Zenodo publication, replace the DOI placeholders in `CITATION.cff` and this README with the registered version DOI and concept DOI.
+A DOI has not yet been assigned. **Do not cite a placeholder DOI.** After Zenodo publication, replace the DOI placeholders in `CITATION.cff` and this README with the registered version DOI and concept DOI.
+
+| Reference | DOI |
+|---|---|
+| Version-specific | Pending |
+| Concept DOI (always the latest version) | Pending |
+
+Please also cite RAGTruth alongside this repository where its material is used.
+
+---
+
+## Licensing
+
+| Material | License |
+|---|---|
+| Python source code and executable notebook code | MIT, see [`LICENSES/MIT.txt`](LICENSES/MIT.txt) |
+| Repository-authored documentation | CC BY 4.0, see [`LICENSES/CC-BY-4.0.md`](LICENSES/CC-BY-4.0.md) |
+| Third-party datasets and passages (including RAGTruth-derived text) | Original licenses and permissions |
+| Manuscript and figures | Not automatically relicensed; verify publisher and author redistribution rights |
+
+Confirm rights before adding raw source passages or outputs that reproduce protected text. See [`docs/LICENSING_AND_RELEASE_CHECKLIST.md`](docs/LICENSING_AND_RELEASE_CHECKLIST.md).
+
+---
 
 ## Contact
 
